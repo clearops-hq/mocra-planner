@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MoCRA Cosmetic Compliance OS (2026) — CalmCompliance Sheets</title>
+<meta name="description" content="Turnkey Google Sheets & Excel compliance system for US small skincare, cosmetic, and soap brands: <$1M MoCRA exemption check, batch & COGS log, 15-day adverse event log, and automated email alerts." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #ffffff;
+    --surface2: #faf8f4;
+    --sage: #3f5d4d;
+    --sage-soft: #e8efe9;
+    --ink: #1e2622;
+    --muted: #5d6862;
+    --border: #e3ded5;
+    --warn: #b4690e;
+    --warn-bg: #fef4e2;
+    --danger: #b42318;
+    --danger-bg: #fee4e2;
+    --ok: #1b6e44;
+    --ok-bg: #e6f5ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  body { background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .nav {
+    max-width: 1080px; margin: 0 auto; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-size: 16px; font-weight: 800; color: var(--sage); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 12px 20px 68px; }
+  .hero { text-align: center; padding: 34px 0 38px; max-width: 780px; margin: 0 auto; }
+  .pill {
+    display: inline-block; padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--sage-soft); color: var(--sage); border: 1px solid #c7d9cd; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin-bottom: 14px; }
+  .hero p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 11px; font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: .15s;
+  }
+  .btn-sage { background: var(--sage); color: #fff; }
+  .btn-sage:hover { opacity: .93; }
+  .btn-out { background: #fff; color: var(--ink); border-color: var(--border); }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 22px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+    box-shadow: 0 10px 28px rgba(30,38,34,.04);
+  }
+  .card h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+  .card .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+
+  .q-item {
+    display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px; border-radius: 11px;
+    background: var(--surface2); border: 1px solid var(--border); margin-bottom: 9px; cursor: pointer;
+    font-size: 13.5px;
+  }
+  .q-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--sage); cursor: pointer; flex-shrink: 0; }
+  .calc-res { margin-top: 14px; padding: 16px; border-radius: 12px; font-size: 13.5px; line-height: 1.55; }
+  .res-ok { background: var(--ok-bg); color: #124d2f; border: 1px solid #b6e3c8; }
+  .res-danger { background: var(--danger-bg); color: #7a1811; border: 1px solid #f7b9b4; }
+
+  .list { list-style: none; margin: 14px 0 20px; font-size: 13.5px; color: #36413b; }
+  .list li { margin-bottom: 9px; padding-left: 22px; position: relative; }
+  .list li::before { content: "✓"; color: var(--sage); position: absolute; left: 0; font-weight: 800; }
+
+  .price { font-size: 34px; font-weight: 800; color: var(--sage); margin: 8px 0 4px; }
+  .price small { font-size: 15px; color: var(--muted); font-weight: 500; text-decoration: line-through; margin-left: 6px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
+  .s-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .s-box h4 { font-size: 15px; margin-bottom: 6px; color: var(--sage); }
+  .s-box p { font-size: 13px; color: var(--muted); }
+
+  footer {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); line-height: 1.65;
+  }
+  footer a { color: var(--sage); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="https://clearopstools.com/mocra-planner/">🌿 CalmCompliance Sheets</a>
+  <div style="display:flex; gap:14px; align-items:center; font-size:13px;">
+    <a href="#calculator" style="color:var(--muted); text-decoration:none; font-weight:600;">Exemption Check</a>
+    <a href="#inside" style="color:var(--muted); text-decoration:none; font-weight:600;">What's Inside</a>
+    <a class="btn btn-sage" style="padding:8px 15px; font-size:12.5px;" href="https://clearopshq.gumroad.com/l/mocra-compliance-os" target="_blank" rel="noopener">Get OS — $49</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="pill">2026 FDA MoCRA EDITION · GOOGLE SHEETS &amp; EXCEL + AUTO-EMAIL SCRIPT</div>
+    <h1>Stay MoCRA-Organized Without Paying $80/mo for Clunky Software</h1>
+    <p>A calm, pre-loaded compliance spreadsheet system built for US indie skincare, cosmetic, and soap makers: batch &amp; COGS traceability, 15-day adverse event log, safety dossier register, recall SOP, and automated 30-day email alerts.</p>
+    <div class="cta-row">
+      <a class="btn btn-sage" href="https://clearopshq.gumroad.com/l/mocra-compliance-os" target="_blank" rel="noopener">🌿 Buy Complete MoCRA OS — $49 Early Bird</a>
+      <a class="btn btn-out" href="#calculator">Check Your &lt;$1M Exemption Below ↓</a>
+    </div>
+  </section>
+
+  <section id="calculator" class="grid-2">
+    <!-- INTERACTIVE MoCRA EXEMPTION CALCULATOR -->
+    <div class="card">
+      <h2>30-Second MoCRA Small Business Check</h2>
+      <p class="sub">Many US handmade brands assume "&lt;$1M/year = exempt from everything." Check any that apply to your brand:</p>
+
+      <label class="q-item"><input type="checkbox" id="qSales" onchange="evalMocra()" /><div><strong>My 3-year average US cosmetic sales exceed $1,000,000</strong></div></label>
+      <label class="q-item"><input type="checkbox" id="qEye" onchange="evalMocra()" /><div><strong>I sell eye-area products</strong> (mascara, eyeliner, under-eye serums contacting mucous membrane)</div></label>
+      <label class="q-item"><input type="checkbox" id="qInt" onchange="evalMocra()" /><div><strong>I sell internal-use or injected cosmetic products</strong> (e.g., mouthwash)</div></label>
+      <label class="q-item"><input type="checkbox" id="qLong" onchange="evalMocra()" /><div><strong>I sell long-wear products altering appearance &gt;24 hours</strong> (without consumer removal)</div></label>
+
+      <div id="mocraOut" class="calc-res res-ok">
+        <strong>🌿 Likely Eligible for Small Business Exemption (Facility Registration &amp; Product Listing)</strong><br/>
+        <strong>HOWEVER, MoCRA STILL mandates 3 core records for ALL small brands:</strong> (1) 3-year Adverse Event Log &amp; 15-business-day serious event reporting, (2) Safety Substantiation Dossier per SKU, and (3) US adverse-event contact info on every label.
+      </div>
+    </div>
+
+    <!-- PRICING & WHAT'S INSIDE -->
+    <div class="card" id="inside">
+      <span style="font-size:11px; font-weight:800; color:var(--sage); text-transform:uppercase;">One-Time Purchase · Instant ZIP Download</span>
+      <div class="price">$49 <small>$79</small></div>
+      <p class="sub">Single-brand lifetime license · Runs 100% inside your own Google Drive or Excel (zero monthly fees, 100% private).</p>
+      <ul class="list">
+        <li><strong>MoCRA 2026 Compliance Checklist (CSV)</strong> — maps every mandatory rule + exemption overrides</li>
+        <li><strong>Pre-Loaded Batch Traceability &amp; COGS Log</strong> — link every lot # back to supplier raw material lots</li>
+        <li><strong>MoCRA Sec. 605 Adverse Event Log</strong> — 15-business-day serious clock + 3-yr / 6-yr retention</li>
+        <li><strong>Safety Substantiation SKU Register</strong> — track PET/stability tests, COAs &amp; fragrance allergens</li>
+        <li><strong>Recall SOP + Customer Notification Email</strong> — copy-paste ready for emergencies</li>
+        <li><strong>Bonus: Google Apps Script Auto-Alerts</strong> — emails you 30 days before any COA or batch expires!</li>
+      </ul>
+      <a class="btn btn-sage" style="width:100%;" href="https://clearopshq.gumroad.com/l/mocra-compliance-os" target="_blank" rel="noopener">Get Instant Access — $49 (Early Bird) →</a>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="s-box">
+      <h4>1. Import in 3 Minutes</h4>
+      <p>Upload the 4 pre-formatted CSV tabs into your private Google Sheet or Excel workbook — realistic sample data included so you never stare at a blank grid.</p>
+    </div>
+    <div class="s-box">
+      <h4>2. Turn On Auto-Reminders</h4>
+      <p>Paste the included 50-line Google Apps Script once, and your own spreadsheet automatically emails you 30 days before any supplier COA or batch expires.</p>
+    </div>
+    <div class="s-box">
+      <h4>3. 100% Private Formulas</h4>
+      <p>Zero third-party SaaS logins. Your proprietary skincare formulas, supplier lot numbers, and customer records never leave your own Google Drive.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin-bottom:8px;">
+      <strong>IMPORTANT DISCLAIMER:</strong> Provided strictly for general informational and internal organizational purposes only ("AS IS", without warranty of any kind). CalmCompliance Sheets / ClearOps HQ is not a law firm, cosmetic safety assessor, or FDA regulatory consultant, and this toolkit does not constitute legal or regulatory advice. Independent product not affiliated with the U.S. FDA or Google LLC.
+    </p>
+    <p>
+      <a href="https://clearopstools.com/privacy.html">Privacy Policy</a> ·
+      <a href="https://clearopstools.com/terms.html">Terms &amp; EULA</a> ·
+      <a href="mailto:hello@clearopstools.com">hello@clearopstools.com</a>
+    </p>
+  </footer>
+</main>
+
+<script>
+function evalMocra() {
+  const sales = document.getElementById('qSales').checked;
+  const eye   = document.getElementById('qEye').checked;
+  const intr  = document.getElementById('qInt').checked;
+  const lng   = document.getElementById('qLong').checked;
+  const out   = document.getElementById('mocraOut');
+
+  if (sales || eye || intr || lng) {
+    out.className = "calc-res res-danger";
+    out.innerHTML = `<strong>⚠️ Small Business Exemption Likely DOES NOT Apply!</strong><br/>
+    Because you checked a high-risk product category or &gt;$1M threshold, <strong>FDA Facility Registration, Product Listings (Cosmetics Direct), 6-year Adverse Event retention, and mandatory cGMP readiness</strong> likely apply. Our tracker covers all standard + small-business obligations.`;
+  } else {
+    out.className = "calc-res res-ok";
+    out.innerHTML = `<strong>🌿 Likely Eligible for Small Business Exemption (Facility Registration &amp; Product Listing)</strong><br/>
+    <strong>HOWEVER, MoCRA STILL mandates 3 core records for ALL small brands:</strong> (1) 3-year Adverse Event Log &amp; 15-business-day serious event reporting, (2) Safety Substantiation Dossier per SKU, and (3) US adverse-event contact info on every label.`;
+  }
+}
+</script>
+</body>
+</html>
